@@ -1460,6 +1460,59 @@
         color: var(--cinza);
       }
 
+      /* acessibilidade */
+      .access-grid {
+        display: grid;
+        gap: 32px;
+        margin-top: 38px;
+      }
+      @media (min-width: 760px) {
+        .access-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 56px;
+        }
+      }
+      .access-grid h3 {
+        margin-bottom: 12px;
+        font-size: 1.14rem;
+      }
+      .access-grid ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .access-grid li {
+        position: relative;
+        padding: 7px 0 7px 22px;
+        font-size: 0.94rem;
+        color: var(--cinza);
+      }
+      .access-grid li::before {
+        content: "";
+        position: absolute;
+        left: 2px;
+        top: 17px;
+        width: 8px;
+        height: 2px;
+        background: var(--ouro);
+      }
+      .access-contact {
+        margin-top: 32px;
+        font-size: 0.96rem;
+        color: var(--cinza);
+      }
+      .access-contact a {
+        font-weight: 700;
+        color: var(--azul-800);
+        text-decoration-color: var(--ouro);
+        text-underline-offset: 3px;
+      }
+      .access-updated {
+        margin-top: 14px;
+        font-size: 0.84rem;
+        color: var(--cinza);
+      }
+
       /* rodapé */
       .site-footer {
         padding: 52px 0 40px;
@@ -1912,6 +1965,7 @@
         <a href="#duvidas">Dúvidas frequentes</a>
         <a href="#contato">Contato</a>
         <a href="#privacidade">Privacidade</a>
+        <a href="#acessibilidade">Acessibilidade</a>
       </nav>
     </header>
 
@@ -2795,6 +2849,56 @@
           <p class="privacy-updated">Última atualização: 13 de dezembro de 2026.</p>
         </div>
       </section>
+      <!-- ================= ACESSIBILIDADE ================= -->
+      <section id="acessibilidade" aria-labelledby="h-acessibilidade">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="kicker">Acessibilidade</p>
+            <h2 id="h-acessibilidade">Um site para ser usado por todos</h2>
+            <p class="lead">
+              Este site foi construído para seguir as diretrizes WCAG 2.2, nível AA, e para
+              funcionar com teclado, leitor de tela e zoom. Acessibilidade não é um recurso à
+              parte: é a condição para o site servir a quem procura ajuda.
+            </p>
+          </div>
+
+          <div class="access-grid">
+            <div>
+              <h3>O que está garantido</h3>
+              <ul>
+                <li>Contraste mínimo de 4,5:1 nos textos e 3:1 em bordas e controles</li>
+                <li>Navegação completa por teclado, com foco sempre visível</li>
+                <li>Textos alternativos nas imagens e rótulos com contexto nos links</li>
+                <li>Formulário com validação, mensagens de erro e status anunciado</li>
+                <li>Respeito a “reduzir movimento” e ao alto contraste do sistema</li>
+                <li>Estrutura semântica com títulos, seções e marcos de navegação</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Limitações conhecidas</h3>
+              <ul>
+                <li>O contato por WhatsApp depende do aplicativo da Meta, fora do meu controle</li>
+                <li>Ainda não há vídeo; quando houver, terá legendas</li>
+                <li>Links externos (Google, Instagram, Bemvio) seguem as regras dos próprios sites</li>
+              </ul>
+            </div>
+          </div>
+
+          <p class="access-contact">
+            Encontrou uma barreira? Me avise pelo
+            <a
+              data-cta="acessibilidade"
+              href="https://wa.me/5575992298347?text=Ol%C3%A1%2C%20Rodrigo.%20Encontrei%20uma%20barreira%20de%20acessibilidade%20no%20seu%20site%20e%20gostaria%20de%20avisar."
+              target="_blank"
+              rel="noopener"
+              >WhatsApp</a
+            >
+            para eu corrigir.
+          </p>
+          <p class="access-updated">Última revisão: 13 de dezembro de 2026.</p>
+        </div>
+      </section>
+
     </main>
 
     <footer class="site-footer">
@@ -2845,6 +2949,7 @@
                 >
               </li>
               <li><a href="#privacidade">Política de Privacidade</a></li>
+              <li><a href="#acessibilidade">Acessibilidade</a></li>
             </ul>
           </div>
         </div>
