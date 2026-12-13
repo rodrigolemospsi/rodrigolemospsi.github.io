@@ -284,6 +284,7 @@
         --tinta: #14212e; /* texto principal */
         --cinza: #4e6172; /* texto de apoio */
         --linha: #d9e2ec;
+        --linha-forte: #7c8fa3; /* 3,3:1 sobre branco (WCAG 1.4.11) */
         --sombra: 0 1px 2px rgba(11, 42, 74, 0.04), 0 18px 34px -26px rgba(11, 42, 74, 0.45);
 
         /* — 10% · DOURADO (acento) — */
@@ -1371,12 +1372,16 @@
         width: 100%;
         min-height: 50px;
         padding: 12px 14px;
-        border: 1.5px solid var(--linha);
+        border: 1.5px solid var(--linha-forte);
         border-radius: 12px;
         background: var(--branco);
         color: var(--tinta);
         font: inherit;
         font-size: 1rem;
+      }
+      .contact-form input::placeholder {
+        color: #5f6f7e;
+        opacity: 1;
       }
       .contact-form input:focus,
       .contact-form select:focus {
@@ -1695,7 +1700,7 @@
         }
         .mobile-bar-call {
           background: #fff;
-          border: 1.5px solid var(--azul-200);
+          border: 1.5px solid var(--linha-forte);
           color: var(--azul-800);
         }
         body {
@@ -1715,6 +1720,26 @@
         }
         .hero h1 {
           font-size: 1.84rem;
+        }
+      }
+
+      @media (prefers-contrast: more) {
+        .contact-form input,
+        .contact-form select {
+          border-color: #4e6172;
+        }
+        .mobile-bar-call {
+          border-color: #4e6172;
+        }
+      }
+      @media (forced-colors: active) {
+        .contact-form input,
+        .contact-form select,
+        .mobile-bar-call {
+          border: 1px solid ButtonText;
+        }
+        :focus-visible {
+          outline: 3px solid Highlight;
         }
       }
 
@@ -1889,6 +1914,23 @@
         <a href="#privacidade">Privacidade</a>
       </nav>
     </header>
+
+    <nav class="mobile-bar" aria-label="Contato rápido">
+      <a
+        class="mobile-bar-wa"
+        data-cta="barra-mobile"
+        href="https://wa.me/5575992298347?text=Ol%C3%A1%2C%20Rodrigo.%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20falar%20sobre%20psicoterapia."
+        target="_blank"
+        rel="noopener"
+      >
+        <svg class="ico ico--fill" aria-hidden="true"><use href="#i-wa" /></svg>
+        WhatsApp
+      </a>
+      <a class="mobile-bar-call" href="tel:+5575992298347">
+        <svg class="ico" aria-hidden="true"><use href="#i-phone" /></svg>
+        Ligar
+      </a>
+    </nav>
 
     <main id="conteudo" tabindex="-1">
       <!-- ================= HERO ================= -->
@@ -2373,6 +2415,7 @@
                   href="https://www.google.com/maps/search/?api=1&amp;query=Shopping+Boulevard+Feira+de+Santana+BA"
                   target="_blank"
                   rel="noopener"
+                  aria-label="Como chegar ao consultório em Feira de Santana"
                 >
                   <svg class="ico" aria-hidden="true"><use href="#i-arrow" /></svg>
                   Como chegar
@@ -2391,6 +2434,7 @@
                   href="https://www.google.com/maps/search/?api=1&amp;query=Shopping+Itaguari+Santo+Ant%C3%B4nio+de+Jesus+BA"
                   target="_blank"
                   rel="noopener"
+                  aria-label="Como chegar ao consultório em Santo Antônio de Jesus"
                 >
                   <svg class="ico" aria-hidden="true"><use href="#i-arrow" /></svg>
                   Como chegar
@@ -2634,8 +2678,8 @@
             </p>
           </div>
 
-          <form class="contact-form" id="formContato" novalidate>
-            <h3>Prefere deixar seus dados?</h3>
+          <form class="contact-form" id="formContato" aria-labelledby="form-title" aria-describedby="form-note">
+            <h3 id="form-title">Prefere deixar seus dados?</h3>
             <p class="form-intro">
               Preencha só o essencial e eu te chamo no WhatsApp. São três campos e leva menos de
               um minuto.
@@ -2664,7 +2708,7 @@
               <option value="à noite">À noite</option>
             </select>
 
-            <p class="form-note">
+            <p class="form-note" id="form-note">
               Não conte aqui o que você está vivendo: este formulário é só para marcarmos a
               conversa, e o restante fica para a sessão. Seus dados são tratados conforme a
               <a href="#privacidade">Política de Privacidade</a>. Ao enviar, você será
@@ -2828,22 +2872,6 @@
       </div>
     </footer>
 
-    <nav class="mobile-bar" aria-label="Contato rápido">
-      <a
-        class="mobile-bar-wa"
-        data-cta="barra-mobile"
-        href="https://wa.me/5575992298347?text=Ol%C3%A1%2C%20Rodrigo.%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20falar%20sobre%20psicoterapia."
-        target="_blank"
-        rel="noopener"
-      >
-        <svg class="ico ico--fill" aria-hidden="true"><use href="#i-wa" /></svg>
-        WhatsApp
-      </a>
-      <a class="mobile-bar-call" href="tel:+5575992298347">
-        <svg class="ico" aria-hidden="true"><use href="#i-phone" /></svg>
-        Ligar
-      </a>
-    </nav>
 
     <script>
       (function () {
