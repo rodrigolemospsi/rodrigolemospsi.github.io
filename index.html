@@ -1139,6 +1139,14 @@
         margin: 0 auto 26px;
         background: var(--ouro);
       }
+      .quote-band-sign {
+        margin: 24px 0 0;
+        font-size: 0.74rem;
+        font-weight: 800;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--ouro-escuro);
+      }
       .quote-band-text {
         font-family: "Lora", Georgia, serif;
         font-style: italic;
@@ -1341,7 +1349,7 @@
         border-radius: var(--radius);
         background: var(--branco);
         color: var(--tinta);
-        box-shadow: 0 30px 60px -30px rgba(3, 16, 30, 0.8);
+        box-shadow: 0 18px 40px -32px rgba(3, 16, 30, 0.6);
       }
       .contact-form h3 {
         font-size: 1.2rem;
@@ -1409,9 +1417,14 @@
         gap: 18px;
         margin-top: 36px;
       }
-      @media (min-width: 860px) {
+      @media (min-width: 700px) {
         .privacy-grid {
           grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (min-width: 1000px) {
+        .privacy-grid {
+          grid-template-columns: repeat(3, 1fr);
         }
       }
       .privacy-item {
@@ -1427,6 +1440,9 @@
       .privacy-item p {
         font-size: 0.93rem;
         color: var(--cinza);
+      }
+      .privacy-item p + p {
+        margin-top: 10px;
       }
       .privacy-item a {
         font-weight: 700;
@@ -1828,7 +1844,6 @@
           <a href="#reconhece">Para quem</a>
           <a href="#como-funciona">Como funciona</a>
           <a href="#sobre">Sobre mim</a>
-          <a href="#abordagem">Abordagem</a>
           <a href="#areas">Áreas</a>
           <a href="#onde-atendo">Onde atendo</a>
           <a href="#duvidas">Dúvidas</a>
@@ -1867,7 +1882,6 @@
         <a href="#reconhece">Para quem é</a>
         <a href="#como-funciona">Como funciona</a>
         <a href="#sobre">Sobre mim</a>
-        <a href="#abordagem">Abordagem</a>
         <a href="#areas">Áreas de atendimento</a>
         <a href="#onde-atendo">Onde atendo</a>
         <a href="#duvidas">Dúvidas frequentes</a>
@@ -1892,7 +1906,7 @@
             <div class="hero-sign">
               <span class="rule" aria-hidden="true"></span>
               <p>
-                <strong>Rodrigo Lemos</strong> · CRP 06/150945<br />
+                <strong>Rodrigo Lemos</strong><br />
                 Presencial em Feira de Santana e Santo Antônio de Jesus, e online para todo o
                 Brasil.
               </p>
@@ -2143,16 +2157,12 @@
               cientificamente.
             </p>
             <p>
-              Antes e junto da clínica, atuei como coordenador técnico de serviços de acolhimento
-              institucional e de equipes multiprofissionais, com experiência no trabalho com
-              pessoas em situação de vulnerabilidade social. Essa trajetória me ensinou que, por
-              trás de cada sintoma, existe uma história que merece ser ouvida com respeito.
-            </p>
-            <p>
-              Hoje, além da clínica, estou na fase final do mestrado em Educação Inclusiva pela
-              UFRB, pesquisando o sentido da vida e a aprendizagem de adolescentes. Também conduzo
-              grupos terapêuticos e rodas de conversa. Em todas essas frentes, a convicção é a
-              mesma: <strong>toda história pode ser reescrita</strong>.
+              Antes e junto da clínica, coordenei serviços de acolhimento institucional e equipes
+              multiprofissionais, trabalhando com pessoas em situação de vulnerabilidade social.
+              Hoje, estou na fase final do mestrado em Educação Inclusiva pela UFRB, pesquisando o
+              sentido da vida e a aprendizagem de adolescentes, e também conduzo grupos
+              terapêuticos e rodas de conversa. Em todas essas frentes, a convicção é a mesma:
+              <strong>toda história pode ser reescrita</strong>.
             </p>
 
             <dl class="creds">
@@ -2197,6 +2207,7 @@
       <section class="quote-band" aria-label="Toda história pode ser reescrita">
         <div class="wrap">
           <p class="quote-band-text">Toda história pode ser reescrita.</p>
+          <p class="quote-band-sign">Rodrigo Lemos · psicólogo</p>
         </div>
       </section>
 
@@ -2684,44 +2695,34 @@
 
           <div class="privacy-grid">
             <article class="privacy-item">
-              <h3>Quem é o responsável pelos dados</h3>
+              <h3>Quem é o responsável e o que é coletado</h3>
               <p>
                 Rodrigo Lemos, psicólogo, CRP 06/150945, com atendimento presencial em Feira de
-                Santana (BA) e Santo Antônio de Jesus (BA) e online. Para qualquer assunto sobre os
-                seus dados, o canal de contato é o WhatsApp
-                <a href="https://wa.me/5575992298347" target="_blank" rel="noopener"
-                  >(75) 99229-8347</a
-                >.
+                Santana (BA) e Santo Antônio de Jesus (BA) e online. O canal para qualquer assunto
+                sobre os seus dados é o WhatsApp
+                <a href="https://wa.me/5575992298347" target="_blank" rel="noopener">(75) 99229-8347</a>.
               </p>
-            </article>
-
-            <article class="privacy-item">
-              <h3>O que é coletado e para quê</h3>
               <p>
-                Neste site, a coleta é mínima: se você usar o formulário, recebo apenas seu nome,
+                A coleta neste site é mínima: se você usar o formulário, recebo apenas seu nome,
                 seu número de WhatsApp e o melhor horário para contato. Ao clicar nos botões de
                 WhatsApp, a conversa acontece no aplicativo, e recebo o número, o nome do perfil e
                 o conteúdo que você enviar. Esses dados são usados somente para responder ao seu
                 contato e agendar o atendimento, a seu pedido (LGPD, art. 7º, V). Não peça
-                formulário nem pelo WhatsApp informações sobre a sua saúde: o que você está vivendo
-                fica para a sessão.
+                formulário nem pelo WhatsApp informações sobre a sua saúde: o que você está
+                vivendo fica para a sessão.
               </p>
             </article>
 
             <article class="privacy-item">
-              <h3>Sigilo e compartilhamento</h3>
+              <h3>Sigilo e por quanto tempo fica guardado</h3>
               <p>
                 As conversas de contato são lidas apenas por mim e estão sob sigilo profissional
                 (Código de Ética, art. 9º). Seus dados não são vendidos nem cedidos para
                 publicidade. Ao usar o WhatsApp, valem também as regras de privacidade da Meta,
-                responsável pelo aplicativo. Iniciado o atendimento, as informações clínicas passam
-                a compor o prontuário, protegido por sigilo e tratado como dado sensível de saúde
-                (LGPD, art. 11).
+                responsável pelo aplicativo. Iniciado o atendimento, as informações clínicas
+                passam a compor o prontuário, protegido por sigilo e tratado como dado sensível de
+                saúde (LGPD, art. 11).
               </p>
-            </article>
-
-            <article class="privacy-item">
-              <h3>Por quanto tempo fica guardado</h3>
               <p>
                 Conversas de contato que não resultam em atendimento são eliminadas em até 12
                 meses. O prontuário clínico é conservado por, no mínimo, 5 anos após o último
@@ -2731,17 +2732,13 @@
             </article>
 
             <article class="privacy-item">
-              <h3>Seus direitos</h3>
+              <h3>Seus direitos, cookies e medição</h3>
               <p>
                 Você pode pedir, a qualquer momento, a confirmação de que trato seus dados, o
                 acesso a eles, a correção, a eliminação e informações sobre compartilhamento, nos
                 termos do art. 18 da LGPD. Basta pedir pelo canal de contato acima, e a resposta
                 virá no menor prazo possível.
               </p>
-            </article>
-
-            <article class="privacy-item">
-              <h3>Cookies e medição de acessos</h3>
               <p>
                 Este site não utiliza cookies de rastreamento nem ferramentas de análise de
                 audiência no momento. Se alguma ferramenta de medição for adotada no futuro, esta
@@ -2765,8 +2762,7 @@
               Psicólogo · CRP 06/150945<br />
               Psicólogo clínico — TCC e Logoterapia<br />
               Atendimento presencial em Feira de Santana (BA) e Santo Antônio de Jesus (BA) ·
-              Atendimento online para todo o Brasil<br />
-              <em>Toda história pode ser reescrita.</em>
+              Atendimento online para todo o Brasil
             </p>
           </div>
           <div>
