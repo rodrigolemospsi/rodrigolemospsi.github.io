@@ -650,6 +650,13 @@
         border-color: var(--ouro-claro);
         background: rgba(255, 255, 255, 0.09);
       }
+      .btn-navy {
+        background: var(--azul-800);
+        color: #fff;
+      }
+      .btn-navy:hover {
+        background: var(--azul-700);
+      }
       .btn-outline {
         border: 1.5px solid var(--azul-200);
         background: var(--branco);
@@ -1523,50 +1530,6 @@
         display: none;
       }
 
-      /* whatsapp flutuante */
-      .float-wa {
-        position: fixed;
-        right: 18px;
-        bottom: calc(18px + env(safe-area-inset-bottom, 0px));
-        z-index: 60;
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        min-height: 56px;
-        padding: 15px 22px;
-        border-radius: 999px;
-        background: var(--wa);
-        color: #fff;
-        font-weight: 800;
-        text-decoration: none;
-        box-shadow: 0 16px 34px -14px rgba(6, 26, 46, 0.7);
-        opacity: 0;
-        visibility: hidden;
-        transform: translateY(10px);
-        transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
-      }
-      .float-wa.is-visible {
-        opacity: 1;
-        visibility: visible;
-        transform: none;
-      }
-      .float-wa:hover {
-        background: var(--wa-escuro);
-      }
-      .float-wa .ico {
-        width: 22px;
-        height: 22px;
-      }
-      @media (max-width: 480px) {
-        .float-wa span {
-          display: none;
-        }
-        .float-wa {
-          padding: 16px;
-          border-radius: 50%;
-        }
-      }
-
       /* ---------- responsivo ---------- */
       @media (max-width: 900px) {
         section {
@@ -1660,10 +1623,7 @@
           font-size: 0.66rem;
         }
         .topbar .btn-sm {
-          min-height: 40px;
-          padding: 9px 13px;
-          font-size: 0.84rem;
-          gap: 6px;
+          display: none;
         }
         .topbar .btn-sm .ico {
           width: 17px;
@@ -1722,9 +1682,6 @@
           border: 1.5px solid var(--azul-200);
           color: var(--azul-800);
         }
-        .float-wa {
-          display: none;
-        }
         body {
           padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px));
         }
@@ -1762,7 +1719,6 @@
 
       @media print {
         .topbar,
-        .float-wa,
         .mobile-nav,
         .hero-actions,
         .section-cta,
@@ -1880,7 +1836,7 @@
 
         <div class="top-actions">
           <a
-            class="btn btn-wa btn-sm"
+            class="btn btn-outline btn-sm"
             data-cta="topo"
             href="https://wa.me/5575992298347?text=Ol%C3%A1%2C%20Rodrigo.%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20a%20psicoterapia."
             target="_blank"
@@ -2360,15 +2316,15 @@
 
           <div class="section-cta">
             <a
-              class="btn btn-wa"
+              class="text-cta"
               data-cta="areas"
               href="https://wa.me/5575992298347?text=Ol%C3%A1%2C%20Rodrigo.%20Vim%20pelo%20seu%20site%20e%20quero%20conversar%20sobre%20um%20desses%20temas."
               target="_blank"
               rel="noopener"
               aria-label="Conversar no WhatsApp sobre os temas de atendimento"
             >
-              <svg class="ico ico--fill" aria-hidden="true"><use href="#i-wa" /></svg>
               Conversar sobre um desses temas
+              <svg class="ico" aria-hidden="true"><use href="#i-arrow-r" /></svg>
             </a>
             <p class="note">
               Não é preciso ter certeza do tema: entender o que você procura faz parte das
@@ -2704,9 +2660,9 @@
               redirecionado ao WhatsApp para concluir o contato.
             </p>
 
-            <button class="btn btn-wa" type="submit">
-              <svg class="ico ico--fill" aria-hidden="true"><use href="#i-wa" /></svg>
-              Enviar e ir para o WhatsApp
+            <button class="btn btn-navy" type="submit">
+              <svg class="ico" aria-hidden="true"><use href="#i-arrow-r" /></svg>
+              Enviar e continuar
             </button>
 
             <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
@@ -2893,18 +2849,6 @@
       </a>
     </nav>
 
-    <a
-      class="float-wa"
-      data-cta="flutuante"
-      href="https://wa.me/5575992298347?text=Ol%C3%A1%2C%20Rodrigo.%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20a%20psicoterapia."
-      target="_blank"
-      rel="noopener"
-      aria-label="Falar no WhatsApp com Rodrigo Lemos, psicólogo, CRP 06/150945"
-    >
-      <svg class="ico ico--fill" aria-hidden="true"><use href="#i-wa" /></svg>
-      <span>Conversar agora</span>
-    </a>
-
     <script>
       (function () {
         "use strict";
@@ -2952,16 +2896,13 @@
         }
 
         /* ---------- botão flutuante só depois do primeiro ecrã ---------- */
-        var floatWa = document.querySelector(".float-wa");
         var mobileBar = document.querySelector(".mobile-bar");
-        function toggleFloat() {
-          var show = window.scrollY > 520;
-          if (floatWa) floatWa.classList.toggle("is-visible", show);
-          if (mobileBar) mobileBar.classList.toggle("is-visible", show);
+        function toggleBar() {
+          if (mobileBar) mobileBar.classList.toggle("is-visible", window.scrollY > 520);
         }
-        if (floatWa || mobileBar) {
-          toggleFloat();
-          window.addEventListener("scroll", toggleFloat, { passive: true });
+        if (mobileBar) {
+          toggleBar();
+          window.addEventListener("scroll", toggleBar, { passive: true });
         }
 
         /* ---------- seção ativa na navegação ---------- */
