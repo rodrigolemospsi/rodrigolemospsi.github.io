@@ -18,3 +18,15 @@ jobs:
             exit 1
           fi
           curl -fsS -X POST "$RENDER_DEPLOY_HOOK"
+
+      - name: IndexNow — avisa o Bing sobre a atualização
+        run: |
+          sleep 45
+          curl -fsS -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d '{
+              "host": "rodrigolemospsi.com.br",
+              "key": "a62afff51e02cccbbed9a38373380c18",
+              "keyLocation": "https://rodrigolemospsi.com.br/a62afff51e02cccbbed9a38373380c18.txt",
+              "urlList": ["https://rodrigolemospsi.com.br/"]
+            }' || echo "IndexNow falhou (não bloqueia o deploy)"
